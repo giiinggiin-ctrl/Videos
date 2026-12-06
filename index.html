@@ -21,9 +21,9 @@ body{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;padding:0}
 svg{width:24px;height:24px;fill:currentColor;display:block}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
-.logo{display:flex;align-items:center;gap:6px;font-weight:800;font-size:1.25rem;letter-spacing:-.04em}
-.lg{width:30px;height:21px;background:var(--red);border-radius:6px;display:grid;place-items:center}
-.lg svg{width:12px;height:12px;fill:#fff}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem;letter-spacing:-.04em}
+.tv{width:38px;height:36px;color:var(--fg);fill:none}
+.tv.big{width:104px;height:99px;margin:0 auto 14px;display:block}
 .sp{flex:1}
 .ib{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}
 .ib:active{background:var(--fill)}
@@ -46,8 +46,6 @@ svg{width:24px;height:24px;fill:currentColor;display:block}
 .mo{width:34px;height:34px;flex:none;font-size:1.4rem;line-height:1;color:var(--mut)}
 @media (min-width:700px){#feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 16px;padding:0 16px}}
 .empty{text-align:center;padding:60px 30px;color:var(--mut)}
-.empty .big{width:84px;height:58px;margin:0 auto 18px;background:var(--red);border-radius:16px;display:grid;place-items:center}
-.empty .big svg{width:30px;height:30px;fill:#fff}
 .empty h2{color:var(--fg);margin:0 0 6px}
 .pri{display:inline-block;margin-top:16px;padding:12px 22px;border-radius:22px;background:var(--fg);color:var(--bg);font-weight:600}
 .foot{text-align:center;color:var(--mut);font-size:.75rem}
@@ -90,7 +88,7 @@ svg{width:24px;height:24px;fill:currentColor;display:block}
 <body>
 <div id="home">
   <header class="bar">
-    <div class="logo"><span class="lg"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>Reelbox</div>
+    <div class="logo"><svg class="tv" viewBox="0 0 48 46" aria-hidden="true"><path d="M24 12L13 3M24 12L35 3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="3" y="11" width="42" height="29" rx="7" fill="#f03"/><rect x="8" y="16" width="25" height="19" rx="5" fill="#15151c"/><path d="M18 21v9l8-4.5z" fill="#fff"/><circle cx="39" cy="21" r="2.6" fill="#fff" opacity=".92"/><circle cx="39" cy="29.5" r="2.6" fill="#fff" opacity=".92"/><path d="M12 40v3.2M36 40v3.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Reelbox</div>
     <div class="sp"></div>
     <button class="ib" id="sbtn" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
     <button class="ib" id="addb" aria-label="Add videos"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg></button>
@@ -125,6 +123,7 @@ let db=null,V=[],cur=null,curUrl=null,filter='new',query='',queue=[],qTotal=0,PO
 try{POS=JSON.parse(localStorage.getItem('reel-pos')||'{}')||{};auto=localStorage.getItem('reel-auto')!=='0'}catch(e){}
 const st=(n,m)=>db.transaction(n,m||'readonly').objectStore(n);
 const vid=$('vid');
+const TVBIG=document.querySelector('.tv').outerHTML.replace('class="tv"','class="tv big"');
 function fmtDur(s){s=Math.round(s||0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(r).padStart(2,'0')}
 function fmtSize(b){return b>1e9?(b/1e9).toFixed(1)+' GB':(b/1e6).toFixed(b>1e8?0:1)+' MB'}
 function ago(t){const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'Just now';if(m<60)return m+' min ago';const h=Math.floor(m/60);if(h<24)return h+(h>1?' hours':' hour')+' ago';const d=Math.floor(h/24);if(d<30)return d+(d>1?' days':' day')+' ago';const mo=Math.floor(d/30);return mo<12?mo+(mo>1?' months':' month')+' ago':Math.floor(mo/12)+' yr ago'}
@@ -190,7 +189,7 @@ function chips(){
 function render(){
   chips();
   const a=list(),f=$('feed');
-  if(!V.length){f.innerHTML='<div class="empty"><div class="big"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><h2>No videos yet</h2><div>Add videos from your camera roll or Files. They stay on this device.</div><button class="pri" id="e-add">Add videos</button></div>';$('e-add').onclick=()=>$('file').click();return}
+  if(!V.length){f.innerHTML='<div class="empty">'+TVBIG+'<h2>No videos yet</h2><div>Add videos from your camera roll or Files. They stay on this device.</div><button class="pri" id="e-add">Add videos</button></div>';$('e-add').onclick=()=>$('file').click();return}
   if(!a.length){f.innerHTML='<div class="empty"><h2>Nothing here</h2><div>'+(query?'No videos match your search.':'You have not liked any videos yet.')+'</div></div>';return}
   f.innerHTML=a.map((v,i)=>{
     const p=POS[v.id]&&v.dur?Math.min(100,POS[v.id]/v.dur*100):0;
@@ -262,9 +261,20 @@ $('wr').onclick=()=>cur&&rename(cur);
 $('wd').onclick=()=>cur&&del(cur);
 $('auto').onclick=()=>{auto=!auto;try{localStorage.setItem('reel-auto',auto?'1':'0')}catch(e){}fillWatch()};
 /* boot */
-(function(){const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
-  x.fillStyle='#ff1744';x.fillRect(0,0,180,180);x.fillStyle='#fff';x.beginPath();x.moveTo(70,52);x.lineTo(70,128);x.lineTo(132,90);x.closePath();x.fill();
-  $('ati').href=c.toDataURL('image/png')})();
+(function(){
+  const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
+  x.fillStyle='#ff1744';x.fillRect(0,0,180,180);
+  x.save();x.translate(13,17);x.scale(3.2,3.2);
+  function rr(X,Y,W,H,R,col){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();x.fillStyle=col;x.fill()}
+  x.strokeStyle='#fff';x.lineWidth=2.6;x.lineCap='round';
+  x.beginPath();x.moveTo(24,12);x.lineTo(13,3);x.moveTo(24,12);x.lineTo(35,3);x.stroke();
+  x.beginPath();x.moveTo(12,40);x.lineTo(12,43.2);x.moveTo(36,40);x.lineTo(36,43.2);x.stroke();
+  rr(3,11,42,29,7,'#fff');rr(8,16,25,19,5,'#15151c');
+  x.fillStyle='#fff';x.beginPath();x.moveTo(18,21);x.lineTo(18,30);x.lineTo(26,25.5);x.closePath();x.fill();
+  x.fillStyle='#ff1744';x.beginPath();x.arc(39,21,2.6,0,7);x.fill();x.beginPath();x.arc(39,29.5,2.6,0,7);x.fill();
+  x.restore();
+  $('ati').href=c.toDataURL('image/png');
+})();
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 function usage(){if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{if(e.quota)$('foot').textContent=fmtSize(e.usage)+' used of '+fmtSize(e.quota)+' available'})}
