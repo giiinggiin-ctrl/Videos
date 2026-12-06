@@ -80,6 +80,26 @@ svg{width:24px;height:24px;fill:currentColor;display:block}
 .pri.alt{background:var(--fill);color:var(--fg)}
 .pri.danger{background:var(--red);color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:.9rem;z-index:60;animation:fade .2s}
+.tvb{fill:var(--red)}
+:root[data-theme="light"]{--bg:#fff;--fg:#0f0f0f;--mut:#606060;--fill:#f2f2f2;--line:rgba(0,0,0,.12);color-scheme:light}
+:root[data-theme="dark"]{--bg:#0f0f0f;--fg:#f1f1f1;--mut:#aaa;--fill:#272727;--line:rgba(255,255,255,.15);color-scheme:dark}
+#settings:not([hidden]){animation:expand .35s cubic-bezier(.2,.9,.3,1)}
+.sbody{padding:8px 16px}
+.grp{background:var(--fill);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.grp h2{margin:0 0 12px;font-size:.95rem}
+.swatches{display:flex;flex-wrap:wrap;gap:12px}
+.swb{width:44px;height:44px;border-radius:50%;transition:transform .15s,box-shadow .2s}
+.swb.on{box-shadow:0 0 0 3px var(--fill),0 0 0 5px var(--fg)}
+.swb:active{transform:scale(.9)}
+.seg{display:flex;background:var(--bg);border-radius:10px;padding:3px}
+.seg button{flex:1;padding:9px 6px;border-radius:8px;font-weight:500;transition:background .2s,color .2s}
+.seg button.on{background:var(--fg);color:var(--bg)}
+.pvw{display:flex;align-items:center;gap:14px}
+.pvw .tv{width:44px;height:42px}
+.pvw .sw{display:block;flex:none}
+.pvbar{height:4px;border-radius:2px;background:var(--line)}
+.pvbar i{display:block;width:60%;height:100%;background:var(--red);border-radius:2px}
+.reset{display:block;margin:6px auto;color:var(--red);font-weight:600;padding:10px}
 @keyframes expand{from{opacity:0;transform:translateY(48px) scale(.95)}to{opacity:1;transform:none}}
 @keyframes shrink{to{opacity:0;transform:translateY(64px) scale(.95)}}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-6deg)}70%{transform:scale(.96)}100%{transform:scale(1)}}
@@ -113,9 +133,10 @@ svg{width:24px;height:24px;fill:currentColor;display:block}
 <body>
 <div id="home">
   <header class="bar">
-    <div class="logo"><svg class="tv" viewBox="0 0 48 46" aria-hidden="true"><path d="M24 12L13 3M24 12L35 3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="3" y="11" width="42" height="29" rx="7" fill="#f03"/><rect x="8" y="16" width="25" height="19" rx="5" fill="#15151c"/><path d="M18 21v9l8-4.5z" fill="#fff"/><circle cx="39" cy="21" r="2.6" fill="#fff" opacity=".92"/><circle cx="39" cy="29.5" r="2.6" fill="#fff" opacity=".92"/><path d="M12 40v3.2M36 40v3.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Reelbox</div>
+    <div class="logo"><svg class="tv" viewBox="0 0 48 46" aria-hidden="true"><path d="M24 12L13 3M24 12L35 3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect class="tvb" x="3" y="11" width="42" height="29" rx="7"/><rect x="8" y="16" width="25" height="19" rx="5" fill="#15151c"/><path d="M18 21v9l8-4.5z" fill="#fff"/><circle cx="39" cy="21" r="2.6" fill="#fff" opacity=".92"/><circle cx="39" cy="29.5" r="2.6" fill="#fff" opacity=".92"/><path d="M12 40v3.2M36 40v3.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Reelbox</div>
     <div class="sp"></div>
     <button class="ib" id="sbtn" aria-label="Search"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
+    <button class="ib" id="setb" aria-label="Settings"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19.4 13a7.5 7.5 0 000-2l2-1.6-2-3.4-2.4 1a7 7 0 00-1.7-1L15 3h-4l-.4 3a7 7 0 00-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 000 2l-2 1.6 2 3.4 2.4-1a7 7 0 001.7 1l.4 3h4l.4-3a7 7 0 001.7-1l2.4 1 2-3.4zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></button>
     <button class="ib" id="addb" aria-label="Add videos"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg></button>
   </header>
   <div class="search" id="sbox" hidden><input id="q" type="search" placeholder="Search your videos" aria-label="Search your videos"></div>
@@ -134,6 +155,15 @@ svg{width:24px;height:24px;fill:currentColor;display:block}
     </div>
     <div class="auto"><span>Autoplay next</span><button class="sw" id="auto" role="switch" aria-label="Autoplay next"></button></div>
     <div id="upn"></div>
+  </div>
+</div>
+<div id="settings" hidden>
+  <header class="bar"><button class="ib" id="sback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button><div class="logo">Settings</div></header>
+  <div class="sbody">
+    <div class="grp"><h2>Color theme</h2><div class="swatches" id="swatches"></div></div>
+    <div class="grp"><h2>Appearance</h2><div class="seg"><button id="m-auto">Auto</button><button id="m-light">Light</button><button id="m-dark">Dark</button></div></div>
+    <div class="grp"><h2>Preview</h2><div class="pvw"><span id="pvtv"></span><div style="flex:1"><div class="pvbar"><i></i></div><p class="meta" style="margin-top:8px">Logo, progress bars and switches use this color.</p></div><span class="sw on" aria-hidden="true"></span></div></div>
+    <button class="reset" id="reset">Reset to defaults</button>
   </div>
 </div>
 <div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true"><h3 id="sh-t"></h3><div id="sh-b"></div></div></div>
@@ -282,6 +312,8 @@ let outT=null;
 function route(){
   const m=location.hash.match(/^#w(\d+)$/);
   clearTimeout(outT);$('watch').classList.remove('out');
+  if(location.hash==='#settings'){vid.pause();cur=null;$('home').hidden=true;$('watch').hidden=true;$('settings').hidden=false;window.scrollTo(0,0);return}
+  $('settings').hidden=true;
   if(m)play(+m[1]);
   else{
     vid.pause();cur=null;
@@ -296,10 +328,29 @@ $('wl').onclick=()=>cur&&like(cur);
 $('wr').onclick=()=>cur&&rename(cur);
 $('wd').onclick=()=>cur&&del(cur);
 $('auto').onclick=()=>{auto=!auto;try{localStorage.setItem('reel-auto',auto?'1':'0')}catch(e){}fillWatch()};
+/* settings */
+const COL=[['Red','#f03'],['Orange','#ff7a00'],['Green','#1fb35a'],['Teal','#0aa5a5'],['Blue','#2f6bff'],['Purple','#8a4dff'],['Pink','#ff3d9a']];
+let S={color:'#f03',mode:'auto'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('reel-settings')||'{}'))}catch(e){}
+function applyS(){
+  const r=document.documentElement;r.style.setProperty('--red',S.color);
+  if(S.mode==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.mode);
+  try{localStorage.setItem('reel-settings',JSON.stringify(S))}catch(e){}
+  drawIcon(S.color);
+  const w=$('swatches');w.innerHTML='';
+  COL.forEach(c=>{const b=el('button','swb'+(S.color===c[1]?' on':''));b.style.background=c[1];b.setAttribute('aria-label',c[0]);b.setAttribute('aria-pressed',S.color===c[1]);b.onclick=()=>{S.color=c[1];applyS()};w.appendChild(b)});
+  ['auto','light','dark'].forEach(m=>$('m-'+m).classList.toggle('on',S.mode===m));
+}
+['auto','light','dark'].forEach(m=>{$('m-'+m).onclick=()=>{S.mode=m;applyS()}});
+$('reset').onclick=()=>{S={color:'#f03',mode:'auto'};applyS()};
+$('setb').onclick=()=>{location.hash='settings'};
+$('sback').onclick=()=>{location.hash=''};
+$('pvtv').innerHTML=document.querySelector('.tv').outerHTML;
+applyS();
 /* boot */
-(function(){
+function drawIcon(col){
   const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');
-  x.fillStyle='#ff1744';x.fillRect(0,0,180,180);
+  x.fillStyle=col;x.fillRect(0,0,180,180);
   x.save();x.translate(13,17);x.scale(3.2,3.2);
   function rr(X,Y,W,H,R,col){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();x.fillStyle=col;x.fill()}
   x.strokeStyle='#fff';x.lineWidth=2.6;x.lineCap='round';
@@ -307,10 +358,10 @@ $('auto').onclick=()=>{auto=!auto;try{localStorage.setItem('reel-auto',auto?'1':
   x.beginPath();x.moveTo(12,40);x.lineTo(12,43.2);x.moveTo(36,40);x.lineTo(36,43.2);x.stroke();
   rr(3,11,42,29,7,'#fff');rr(8,16,25,19,5,'#15151c');
   x.fillStyle='#fff';x.beginPath();x.moveTo(18,21);x.lineTo(18,30);x.lineTo(26,25.5);x.closePath();x.fill();
-  x.fillStyle='#ff1744';x.beginPath();x.arc(39,21,2.6,0,7);x.fill();x.beginPath();x.arc(39,29.5,2.6,0,7);x.fill();
+  x.fillStyle=col;x.beginPath();x.arc(39,21,2.6,0,7);x.fill();x.beginPath();x.arc(39,29.5,2.6,0,7);x.fill();
   x.restore();
   $('ati').href=c.toDataURL('image/png');
-})();
+}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 function usage(){if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{if(e.quota)$('foot').textContent=fmtSize(e.usage)+' used of '+fmtSize(e.quota)+' available'})}
